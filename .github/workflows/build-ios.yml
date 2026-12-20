@@ -54,7 +54,7 @@ jobs:
           fi
           SCHEME="$(xcodebuild -list -json -workspace "$WORKSPACE" | ruby -rjson -e 'j=JSON.parse(STDIN.read); puts j.fetch("workspace").fetch("schemes").first')"
           DERIVED="$RUNNER_TEMP/RefukidsDerivedData"
-          xcodebuild             -workspace "$WORKSPACE"             -scheme "$SCHEME"             -configuration Release             -sdk iphoneos             -derivedDataPath "$DERIVED"             CODE_SIGNING_ALLOWED=NO             build
+          xcodebuild -workspace "$WORKSPACE" -scheme "$SCHEME" -configuration Release -sdk iphoneos -derivedDataPath "$DERIVED" CODE_SIGNING_ALLOWED=NO build
           APP_PATH="$(find "$DERIVED/Build/Products/Release-iphoneos" -maxdepth 1 -name '*.app' -print -quit)"
           if [ -z "$APP_PATH" ]; then
             echo "Compiled .app not found"
